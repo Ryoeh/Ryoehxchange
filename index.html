@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Ryoehxchange — A minimal currency converter powered by Frankfurter.">
+    <meta name="author" content="Ryoeh">
+    <meta name="theme-color" content="#0b0b0b">
+
+    <title>Ryoehxchange — Currency Converter</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+
+        <header class="header">
+            <a href="#" class="logo" aria-label="Ryoehxchange home">
+                <span class="logo-dot"></span>
+                <span>ryoehxchange</span>
+            </a>
+
+            <div class="header-actions">
+                <span class="version-label">V1.1</span>
+
+                <button
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Switch color theme"
+                    title="Switch theme"
+                >
+                    <svg
+                        id="theme-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <section class="converter-section">
+
+                <div class="intro">
+                    <p class="eyebrow">
+                        <span class="status-dot"></span>
+                        CURRENCY CONVERTER
+                    </p>
+
+                    <h1>
+                        Exchange rates.<br>
+                        <span>Made simple.</span>
+                    </h1>
+
+                    <p class="subtitle">
+                        Convert currencies with ease.<br>
+                        Simple, fast and reliable.
+                    </p>
+                </div>
+
+                <div class="converter-card">
+                    <form id="converter-form">
+
+                        <!-- Source currency -->
+                        <div class="currency-field">
+                            <label for="amount">YOU SEND</label>
+
+                            <div class="currency-input-group">
+                                <input
+                                    type="number"
+                                    id="amount"
+                                    name="amount"
+                                    value="100"
+                                    min="0"
+                                    step="any"
+                                    placeholder="Enter amount"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <div class="select-wrapper custom-select">
+                                    <select
+                                        id="from-currency"
+                                        name="from-currency"
+                                        aria-label="Source currency"
+                                        disabled
+                                    >
+                                        <option value="EUR">EUR</option>
+                                    </select>
+
+                                    <button
+                                        type="button"
+                                        class="currency-trigger"
+                                        id="from-trigger"
+                                        aria-label="Choose source currency"
+                                        aria-expanded="false"
+                                        aria-controls="from-dropdown"
+                                        disabled
+                                    >
+                                        <span class="currency-flag">🇪🇺</span>
+                                        <span class="currency-code">EUR</span>
+                                        <span class="currency-chevron"></span>
+                                    </button>
+
+                                    <div
+                                        class="currency-dropdown"
+                                        id="from-dropdown"
+                                        hidden
+                                    >
+                                        <div class="currency-search-wrapper">
+                                            <input
+                                                type="search"
+                                                class="currency-search"
+                                                placeholder="Search currency..."
+                                                autocomplete="off"
+                                                aria-label="Search source currencies"
+                                            >
+                                        </div>
+
+                                        <div class="currency-options"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Swap button -->
+                        <div class="swap-container">
+                            <div class="swap-line"></div>
+
+                            <button
+                                type="button"
+                                id="swap-button"
+                                class="swap-button"
+                                aria-label="Swap currencies"
+                                title="Swap currencies"
+                                disabled
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M7 3v18"/>
+                                    <path d="m3 7 4-4 4 4"/>
+                                    <path d="M17 21V3"/>
+                                    <path d="m13 17 4 4 4-4"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Target currency -->
+                        <div class="currency-field">
+                            <label for="to-currency">YOU RECEIVE</label>
+
+                            <div class="currency-input-group">
+                                <output
+                                    id="result"
+                                    class="result"
+                                    aria-live="polite"
+                                >—</output>
+
+                                <div class="select-wrapper custom-select">
+                                    <select
+                                        id="to-currency"
+                                        name="to-currency"
+                                        aria-label="Target currency"
+                                        disabled
+                                    >
+                                        <option value="USD">USD</option>
+                                    </select>
+
+                                    <button
+                                        type="button"
+                                        class="currency-trigger"
+                                        id="to-trigger"
+                                        aria-label="Choose target currency"
+                                        aria-expanded="false"
+                                        aria-controls="to-dropdown"
+                                        disabled
+                                    >
+                                        <span class="currency-flag">🇺🇸</span>
+                                        <span class="currency-code">USD</span>
+                                        <span class="currency-chevron"></span>
+                                    </button>
+
+                                    <div
+                                        class="currency-dropdown"
+                                        id="to-dropdown"
+                                        hidden
+                                    >
+                                        <div class="currency-search-wrapper">
+                                            <input
+                                                type="search"
+                                                class="currency-search"
+                                                placeholder="Search currency..."
+                                                autocomplete="off"
+                                                aria-label="Search target currencies"
+                                            >
+                                        </div>
+
+                                        <div class="currency-options"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exchange information -->
+                        <div class="exchange-info">
+                            <div class="rate-information">
+                                <span class="info-label">EXCHANGE RATE</span>
+                                <span id="exchange-rate" class="rate-value">—</span>
+                            </div>
+
+                            <div class="update-information">
+                                <span id="rate-status" class="rate-status">
+                                    <span class="status-indicator"></span>
+                                    Connecting
+                                </span>
+
+                                <span id="last-updated" class="last-updated">
+                                    Last updated: —
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Convert button -->
+                        <button
+                            type="submit"
+                            id="convert-button"
+                            class="convert-button"
+                            disabled
+                        >
+                            <span id="button-text">Loading currencies...</span>
+
+                            <svg
+                                id="button-arrow"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </button>
+
+                        <p
+                            id="error-message"
+                            class="error-message"
+                            role="alert"
+                            hidden
+                        ></p>
+
+                    </form>
+                </div>
+
+                <p class="api-attribution">
+                    Exchange rates provided by
+                    <a
+                        href="https://frankfurter.dev/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Frankfurter</a>
+                </p>
+
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>© 2026 Ryoeh. All rights reserved.</span>
+
+            <a
+                href="https://github.com/ryoeh"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
+                </svg>
+            </a>
+        </footer>
+
+    </div>
+</body>
+</html>
